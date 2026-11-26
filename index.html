@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceramic ERP | إدارة مصنع السيراميك</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◈</div>
+            <div>
+                <h2>CERAMIC ERP</h2>
+                <small>Inventory Management</small>
+            </div>
+        </div>
+
+        <div class="nav-label">القائمة الرئيسية</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>▦</span> لوحة التحكم
+            </button>
+
+            <button class="nav-item" data-page="products">
+                <span>▣</span> المنتجات والأصناف
+            </button>
+
+            <button class="nav-item" data-page="warehouses">
+                <span>◫</span> المخازن
+            </button>
+
+            <button class="nav-item" data-page="movements">
+                <span>⇄</span> حركة المخزون
+            </button>
+
+            <button class="nav-item" data-page="production">
+                <span>⚙</span> الإنتاج
+            </button>
+
+            <button class="nav-item" data-page="suppliers">
+                <span>♙</span> الموردين
+            </button>
+
+            <button class="nav-item" data-page="stocktaking">
+                <span>☷</span> الجرد
+            </button>
+
+            <button class="nav-item" data-page="reports">
+                <span>▤</span> التقارير
+            </button>
+
+            <button class="nav-item" data-page="warehouse3d">
+                <span>⬡</span> المخزن 3D
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator"></div>
+            <span>قاعدة البيانات متصلة</span>
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="topbar-right">
+                <button class="icon-button" id="menuToggle">☰</button>
+
+                <div>
+                    <h3 id="pageTitle">لوحة التحكم</h3>
+                    <p id="pageSubtitle">نظرة عامة على المخزون</p>
+                </div>
+            </div>
+
+            <div class="topbar-left">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="globalSearch" placeholder="بحث سريع...">
+                </div>
+
+                <button class="icon-button" title="الإشعارات">♧</button>
+
+                <div class="profile">
+                    <div class="avatar">م</div>
+                    <div>
+                        <strong>مدير المخازن</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content" id="content"></section>
+
+    </main>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle"></h3>
+            <button class="close-button" id="modalClose">×</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div id="toastContainer"></div>
+
+<script src="db.js"></script>
+<script src="warehouse3d.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
